@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PMS Bazaar – Hero Section</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        /* ───────────── CSS CUSTOM PROPERTIES ───────────── */
+        :root {
+            --clr-bg: #F5F0E8;
+            --clr-bg-warm: #EDE5D4;
+            --clr-accent: #8B2A2A;
+            /* dark maroon – CTA */
+            --clr-gold: #B5862A;
+            /* rupee highlight  */
+            --clr-text: #1A1A1A;
+            --clr-muted: #555550;
+            --clr-badge-bg: #FFFFFF;
+            --clr-badge-border: #E0D9CC;
+            --clr-green: #2E7D5E;
+            --ff-display: 'Playfair Display', serif;
+            --ff-body: 'Inter', sans-serif;
+            --hero-laptop-w: 520px;
+        }
+
+        /* ───────────── BASE ───────────── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--ff-body);
+            background-color: var(--clr-bg);
+            color: var(--clr-text);
+            overflow-x: hidden;
+        }
+
+        /* ───────────── HERO BLOCK ───────────── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding: 80px 0 60px;
+        }
+
+        /* warm geometric block – bottom right */
+        .hero__bg-shape {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 52%;
+            height: 58%;
+            background: linear-gradient(145deg, #E8DCC8 0%, #D6C9A8 100%);
+            border-radius: 40px 0 0 0;
+            z-index: 0;
+        }
+
+        /* ───────────── LEFT CONTENT ───────────── */
+        .hero__content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        /* eyebrow pill */
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--clr-muted);
+            letter-spacing: 0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero__eyebrow::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--clr-green);
+            flex-shrink: 0;
+        }
+
+        /* headline */
+        .hero__headline {
+            font-family: var(--ff-display);
+            font-weight: 800;
+            font-size: clamp(36px, 4.2vw, 56px);
+            line-height: 1.12;
+            color: var(--clr-text);
+            margin-bottom: 20px;
+        }
+
+        .hero__headline--gold {
+            color: var(--clr-gold);
+        }
+
+        /* body copy */
+        .hero__body {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--clr-muted);
+            max-width: 420px;
+            margin-bottom: 36px;
+        }
+
+        /* CTA row */
+        .hero__cta-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero__btn--primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--clr-accent);
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            padding: 14px 26px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--ff-body);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            text-decoration: none;
+        }
+
+        .hero__btn--primary:hover {
+            background: #7a2424;
+            transform: translateY(-1px);
+            color: #fff;
+        }
+
+        .hero__btn--primary svg {
+            flex-shrink: 0;
+        }
+
+        .hero__btn--secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            color: var(--clr-text);
+            border: 1.5px solid var(--clr-badge-border);
+            border-radius: 100px;
+            padding: 13px 22px;
+            font-size: 14px;
+            font-weight: 500;
+            font-family: var(--ff-body);
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+            text-decoration: none;
+        }
+
+        .hero__btn--secondary:hover {
+            border-color: #bbb;
+            transform: translateY(-1px);
+            color: var(--clr-text);
+        }
+
+        /* trust bullets */
+        .hero__trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+        }
+
+        .hero__trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            color: var(--clr-muted);
+        }
+
+        .hero__trust-item svg {
+            color: var(--clr-green);
+            flex-shrink: 0;
+        }
+
+        /* ───────────── RIGHT – LAPTOP VISUAL ───────────── */
+        .hero__visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* laptop wrapper */
+        .laptop {
+            position: relative;
+            width: var(--hero-laptop-w);
+            max-width: 100%;
+            /* subtle 3-D tilt */
+            transform: perspective(1000px) rotateY(-6deg) rotateX(3deg);
+            filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.18));
+            transition: transform 0.5s ease;
+        }
+
+        .laptop:hover {
+            transform: perspective(1000px) rotateY(-2deg) rotateX(1deg);
+        }
+
+        /* laptop body */
+        .laptop__body {
+            background: #E8E2D9;
+            border-radius: 14px 14px 6px 6px;
+            padding: 10px 10px 6px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+        }
+
+        /* screen */
+        .laptop__screen {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            position: relative;
+        }
+
+        /* fake PMS comparison table inside screen */
+        .laptop__inner {
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            background: #fafaf8;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .pms__bar {
+            background: #B5862A;
+            color: #fff;
+            font-size: 7px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 3px;
+            align-self: center;
+            letter-spacing: 0.05em;
+        }
+
+        .pms__cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            flex: 1;
+        }
+
+        .pms__col {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 6px 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .pms__col-title {
+            font-size: 6px;
+            font-weight: 700;
+            color: #333;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pms__row {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pms__label {
+            font-size: 5px;
+            color: #999;
+        }
+
+        .pms__val {
+            font-size: 6px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .pms__pill {
+            display: inline-block;
+            font-size: 5px;
+            padding: 1px 5px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .pms__pill--olive {
+            background: #e8f0e0;
+            color: #4a7c2f;
+        }
+
+        .pms__pill--amber {
+            background: #fdf3dc;
+            color: #b5862a;
+        }
+
+        .pms__pill--red {
+            background: #fdecea;
+            color: #c0392b;
+        }
+
+        /* laptop base/hinge */
+        .laptop__base {
+            background: linear-gradient(to bottom, #DDD6CA, #C8C0B2);
+            height: 10px;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+        }
+
+        .laptop__base::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 3px;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: #B8AFA3;
+            border-radius: 2px;
+        }
+
+        /* ───────────── FLOATING BADGES ───────────── */
+        .badge-float {
+            position: absolute;
+            background: #fff;
+            border: 1px solid var(--clr-badge-border);
+            border-radius: 14px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+            z-index: 10;
+            animation: floatY 4s ease-in-out infinite;
+        }
+
+        .badge-float__icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .badge-float__label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--clr-text);
+            line-height: 1.2;
+        }
+
+        .badge-float__sub {
+            font-size: 10px;
+            color: var(--clr-muted);
+            margin-top: 1px;
+        }
+
+        /* Compare badge – left-mid */
+        .badge-float--compare {
+            left: -20px;
+            top: 38%;
+            animation-delay: 0s;
+            min-width: 148px;
+        }
+
+        .badge-float--compare .badge-float__icon {
+            background: #F0EBE0;
+        }
+
+        /* Transparency badge – top-right */
+        .badge-float--transparency {
+            top: -30px;
+            right: 60px;
+            animation-delay: 1.2s;
+            min-width: 140px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 12px 14px;
+        }
+
+        .badge-float--transparency .badge-float__icon {
+            background: #EAF3F0;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+
+        /* Analysis badge – far right */
+        .badge-float--analysis {
+            right: -30px;
+            top: 14%;
+            animation-delay: 0.6s;
+            min-width: 120px;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 12px 14px;
+        }
+
+        .badge-float--analysis .badge-float__icon {
+            background: #FDF3DC;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+
+        @keyframes floatY {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ───────────── RESPONSIVE ───────────── */
+        @media (max-width: 991px) {
+            .hero {
+                padding: 60px 0 40px;
+            }
+
+            .hero__bg-shape {
+                width: 100%;
+                height: 40%;
+                top: auto;
+                bottom: 0;
+                border-radius: 30px 30px 0 0;
+            }
+
+            .hero__visual {
+                margin-top: 60px;
+            }
+
+            :root {
+                --hero-laptop-w: 360px;
+            }
+
+            .badge-float--compare {
+                left: 0;
+            }
+
+            .badge-float--analysis {
+                right: -10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero__headline {
+                font-size: 32px;
+            }
+
+            :root {
+                --hero-laptop-w: 300px;
+            }
+
+            .badge-float--transparency {
+                right: 10px;
+            }
+        }
+
+        /* ───────────── NAVBAR (minimal) ───────────── */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 0;
+            background: rgba(245, 240, 232, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        }
+
+        .site-nav__brand {
+            font-family: var(--ff-display);
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--clr-text);
+            text-decoration: none;
+        }
+
+        .site-nav__links {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        .site-nav__links a {
+            font-size: 13.5px;
+            color: var(--clr-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .site-nav__links a:hover {
+            color: var(--clr-text);
+        }
+
+        .site-nav__action {
+            background: var(--clr-accent);
+            color: #fff !important;
+            padding: 8px 18px;
+            border-radius: 100px;
+            font-size: 13px !important;
+            font-weight: 600 !important;
+        }
+
+        .site-nav__action:hover {
+            background: #7a2424;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+    <nav class="site-nav">
+        <div class="container">
+            <div class="d-flex align-items-center justify-content-between">
+                <a href="#" class="site-nav__brand">PMS Bazaar</a>
+                <ul class="site-nav__links d-none d-lg-flex">
+                    <li><a href="#">PMS</a></li>
+                    <li><a href="#">AIF</a></li>
+                    <li><a href="#">GIFT City</a></li>
+                    <li><a href="#">Mutual Funds</a></li>
+                    <li><a href="#">Compare</a></li>
+                </ul>
+                <a href="#" class="site-nav__links d-none d-md-flex"><a href="#" class="site-nav__action">Login</a></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+    <section class="hero">
+
+        <!-- BG shape -->
+        <div class="hero__bg-shape"></div>
+
+        <div class="container position-relative">
+            <div class="row align-items-center g-5">
+
+                <!-- ── LEFT ── -->
+                <div class="col-lg-5">
+                    <div class="hero__content">
+
+                        <span class="hero__eyebrow">Independent guidance for HNIs</span>
+
+                        <h1 class="hero__headline">
+                            Before You Invest<br>
+                            <span class="hero__headline--gold">₹50 Lakh, ₹1 Crore</span><br>
+                            or More — Compare<br>
+                            Your Options First
+                        </h1>
+
+                        <p class="hero__body">
+                            Most investors spend weeks researching a single product, but only minutes comparing
+                            providers. PMS Bazaar helps you evaluate PMS, AIF, GIFT City and Mutual Fund options side by
+                            side — so you commit your capital with clarity, not guesswork.
+                        </p>
+
+                        <div class="hero__cta-row">
+                            <a href="#" class="hero__btn--primary">
+                                Get a Free Consultation
+                                <!-- arrow icon -->
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                            <a href="#" class="hero__btn--secondary">
+                                Jump to Your Product
+                                <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                                    <path d="M4 6l4 4 4-4" stroke="#555" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="hero__trust">
+                            <span class="hero__trust-item">
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Independent comparison
+                            </span>
+                            <span class="hero__trust-item">
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Free to you
+                            </span>
+                            <span class="hero__trust-item">
+                                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                                    <path d="M3 8l3.5 3.5L13 5" stroke="currentColor" stroke-width="1.8"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Access across 300+ portfolio managers
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ── RIGHT – LAPTOP + BADGES ── -->
+                <div class="col-lg-7">
+                    <div class="hero__visual">
+
+                        <!-- ─ Transparency badge (top) ─ -->
+                        <div class="badge-float badge-float--transparency">
+                            <div class="badge-float__icon">
+                                <!-- layers icon -->
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <rect x="4" y="4" width="7" height="7" rx="1.5" fill="#2E7D5E" />
+                                    <rect x="13" y="4" width="7" height="7" rx="1.5" fill="#2E7D5E" opacity=".5" />
+                                    <rect x="4" y="13" width="7" height="7" rx="1.5" fill="#2E7D5E" opacity=".5" />
+                                    <rect x="13" y="13" width="7" height="7" rx="1.5" fill="#2E7D5E" opacity=".3" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="badge-float__label">Transparency</div>
+                                <div class="badge-float__sub">Verifiable, reliable<br>information</div>
+                            </div>
+                        </div>
+
+                        <!-- ─ Analysis badge (right) ─ -->
+                        <div class="badge-float badge-float--analysis">
+                            <div class="badge-float__icon">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="12" width="4" height="9" rx="1" fill="#B5862A" />
+                                    <rect x="10" y="7" width="4" height="14" rx="1" fill="#B5862A" opacity=".7" />
+                                    <rect x="17" y="3" width="4" height="18" rx="1" fill="#B5862A" opacity=".4" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="badge-float__label">Analysis</div>
+                                <div class="badge-float__sub">Data-driven<br>better decisions</div>
+                            </div>
+                        </div>
+
+                        <!-- ─ Compare badge (left) ─ -->
+                        <div class="badge-float badge-float--compare">
+                            <div class="badge-float__icon">
+                                <!-- two circles / compare icon -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="9" cy="12" r="6" stroke="#8B2A2A" stroke-width="2" fill="none" />
+                                    <circle cx="15" cy="12" r="6" stroke="#B5862A" stroke-width="2" fill="none"
+                                        opacity=".7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="badge-float__label">Compare</div>
+                                <div class="badge-float__sub">Side-by-Side<br>PMS Comparison</div>
+                            </div>
+                        </div>
+
+                        <!-- ─ Laptop ─ -->
+                        <div class="laptop">
+                            <div class="laptop__body">
+                                <div class="laptop__screen">
+                                    <div class="laptop__inner">
+                                        <div class="pms__bar">PMS</div>
+                                        <div class="pms__cols">
+
+                                            <!-- Provider A -->
+                                            <div class="pms__col">
+                                                <div class="pms__col-title">Provider A</div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Management Fee</div>
+                                                    <div class="pms__val">1.5%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Performance Fee</div>
+                                                    <div class="pms__val">20%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">AUM Size</div>
+                                                    <div class="pms__val">₹4,200 Cr</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Investment Strategy</div>
+                                                    <div class="pms__pill pms__pill--olive">Growth</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Risk Level</div>
+                                                    <div class="pms__pill pms__pill--amber">Moderate</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Min Investment</div>
+                                                    <div class="pms__val">₹50 L</div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Provider B -->
+                                            <div class="pms__col">
+                                                <div class="pms__col-title">Provider B</div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Management Fee</div>
+                                                    <div class="pms__val">2.0%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Performance Fee</div>
+                                                    <div class="pms__val">15%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">AUM Size</div>
+                                                    <div class="pms__val">₹8,900 Cr</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Investment Strategy</div>
+                                                    <div class="pms__pill pms__pill--amber">Value</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Risk Level</div>
+                                                    <div class="pms__pill pms__pill--olive">Low</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Min Investment</div>
+                                                    <div class="pms__val">₹1 Cr</div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Provider D -->
+                                            <div class="pms__col">
+                                                <div class="pms__col-title">Provider D</div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Management Fee</div>
+                                                    <div class="pms__val">1.0%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Performance Fee</div>
+                                                    <div class="pms__val">25%</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">AUM Size</div>
+                                                    <div class="pms__val">₹2,100 Cr</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Investment Strategy</div>
+                                                    <div class="pms__pill pms__pill--red">Aggressive</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Risk Level</div>
+                                                    <div class="pms__pill pms__pill--red">High</div>
+                                                </div>
+                                                <div class="pms__row">
+                                                    <div class="pms__label">Min Investment</div>
+                                                    <div class="pms__val">₹50 L</div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="laptop__base"></div>
+                        </div>
+                        <!-- /laptop -->
+
+                    </div>
+                </div>
+                <!-- /right -->
+
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Subtle parallax on mouse move
+        const visual = document.querySelector('.hero__visual');
+        document.addEventListener('mousemove', (e) => {
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            const dx = (e.clientX - cx) / cx;  // -1 to 1
+            const dy = (e.clientY - cy) / cy;
+            visual.style.transform = `translate(${dx * 6}px, ${dy * 4}px)`;
+        });
+    </script>
+</body>
+
+</html>
