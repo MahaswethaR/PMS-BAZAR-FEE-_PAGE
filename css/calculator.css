@@ -48,12 +48,30 @@ body {
 }
 
 /* Utilities */
-.text-blue { color: #0d6efd; } /* Bright Blue */
-.text-gold { color: var(--c-gold); }
-.text-primary { color: var(--c-primary); }
-.text-success { color: var(--c-success); }
-.bg-yellow-lt { background-color: #fdfaf0; }
-.bg-maroon { background-color: var(--c-primary); }
+.text-blue {
+    color: #0d6efd;
+}
+
+/* Bright Blue */
+.text-gold {
+    color: var(--c-gold);
+}
+
+.text-primary {
+    color: var(--c-primary) !important;
+}
+
+.text-success {
+    color: var(--c-success);
+}
+
+.bg-yellow-lt {
+    background-color: #fdfaf0;
+}
+
+.bg-maroon {
+    background-color: var(--c-primary);
+}
 
 /* ---------- Global Typography & Layout ---------- */
 .section-heading {
@@ -163,6 +181,7 @@ body {
     color: #fff;
     box-shadow: 0 0.25rem 0.75rem rgba(117, 26, 51, 0.2);
 }
+
 .hero-calc__btn--primary:hover {
     background-color: var(--c-primary-hover);
     transform: translateY(-2px);
@@ -174,6 +193,7 @@ body {
     color: var(--c-text);
     border: 1px solid var(--c-border);
 }
+
 .hero-calc__btn--outline:hover {
     background-color: var(--c-bg-alt);
     border-color: #ccc;
@@ -256,8 +276,15 @@ body {
 }
 
 @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
 }
 
 /* Input Grid */
@@ -274,6 +301,7 @@ body {
     padding: 1rem;
     transition: border-color 0.3s var(--ease);
 }
+
 .calc-preview-card__input-box:hover {
     border-color: var(--c-gold);
 }
@@ -296,12 +324,13 @@ body {
 /* Chart Area */
 .calc-preview-card__chart-area {
     position: relative;
-    background: #f9f9fa; /* Very subtle grey/off-white */
+    background: #f9f9fa;
+    /* Very subtle grey/off-white */
     border-radius: 1rem;
     padding: 2rem 1.5rem 1.5rem;
     margin-bottom: 1rem;
     overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.02);
+    border: 1px solid rgba(0, 0, 0, 0.02);
 }
 
 .calc-preview-card__chart-lbl {
@@ -353,8 +382,10 @@ body {
 }
 
 .wave-path {
-    fill: url(#wave-grad); /* We will define a CSS gradient fill below */
+    fill: url(#wave-grad);
+    /* We will define a CSS gradient fill below */
 }
+
 .wave-line {
     stroke: var(--c-gold);
     stroke-width: 2px;
@@ -363,10 +394,11 @@ body {
 /* To fake the SVG gradient purely in CSS without cluttering HTML */
 .calc-preview-card__wave svg {
     background: linear-gradient(to top, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0));
-    clip-path: polygon(0 100%, 100% 100%, 100% 60%, 50% 0%, 30% 100%, 0% 53%); 
+    clip-path: polygon(0 100%, 100% 100%, 100% 60%, 50% 0%, 30% 100%, 0% 53%);
     /* The clip-path creates the wave shape! */
     clip-path: path("M0,80 C150,150 250,0 500,60 L500,150 L0,150 Z");
 }
+
 .calc-preview-card__wave path.wave-path {
     fill: rgba(201, 168, 76, 0.1);
 }
@@ -403,9 +435,26 @@ body {
     color: var(--c-dark);
 }
 
-.dot-dark { width: 6px; height: 6px; border-radius: 50%; background: var(--c-dark); }
-.dot-green { width: 6px; height: 6px; border-radius: 50%; background: var(--c-success); }
-.dot-yellow { width: 6px; height: 6px; border-radius: 50%; background: var(--c-gold); }
+.dot-dark {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-dark);
+}
+
+.dot-green {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-success);
+}
+
+.dot-yellow {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-gold);
+}
 
 
 /* Floating Badges (Overlapping) */
@@ -466,8 +515,15 @@ body {
 }
 
 @keyframes floatAnim {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
 }
 
 /* Animations */
@@ -476,6 +532,7 @@ body {
     transform: translateY(30px);
     transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
+
 .reveal-fade {
     opacity: 0;
     transition: opacity 1s var(--ease);
@@ -486,10 +543,21 @@ body {
     transform: translateY(0);
 }
 
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.reveal-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.reveal-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.reveal-delay-4 {
+    transition-delay: 0.4s;
+}
 
 /* Responsive adjustments */
 @media (max-width: 991px) {
@@ -498,11 +566,12 @@ body {
         margin-bottom: 4rem;
         text-align: center;
     }
-    
-    .hero-calc__checks, .hero-calc__actions {
+
+    .hero-calc__checks,
+    .hero-calc__actions {
         justify-content: center;
     }
-    
+
     .calc-float-badge--top-left {
         top: -1.5rem;
         left: 1rem;
@@ -518,6 +587,7 @@ body {
     .calc-preview-card__grid {
         grid-template-columns: 1fr;
     }
+
     .calc-preview-card__breakdown {
         flex-direction: column;
     }
