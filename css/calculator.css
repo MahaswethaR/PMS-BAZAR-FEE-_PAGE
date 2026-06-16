@@ -1,0 +1,524 @@
+/* ============================================================
+   PMS CALCULATOR - STANDALONE STYLES
+   BEM Methodology | Bootstrap 5 | CSS3 | HTML5
+   ============================================================ */
+
+/* ---------- Design Tokens ---------- */
+:root {
+    --c-primary: #751a33;
+    --c-primary-hover: #a6253d;
+    --c-primary-dk: #5a1427;
+    --c-gold: #c9a84c;
+    --c-gold-hover: #ebd28e;
+    --c-gold-lt: #f2e4b8;
+    --c-text: #111827;
+    --c-dark: #1a1a1a;
+    --c-muted: #6b7280;
+    --c-muted-light: #8c8c8c;
+    --c-bg: #faf7f2;
+    --c-bg-off: #fbfbfc;
+    --c-white: #ffffff;
+    --c-border: #e5e7eb;
+    --c-success: #10b981;
+    --font: 'Inter', sans-serif;
+    --radius-pill: 62.4375rem;
+    --radius-card: 1rem;
+    --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ---------- Base Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--c-bg);
+    color: var(--c-text);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Utilities */
+.text-blue { color: #0d6efd; } /* Bright Blue */
+.text-gold { color: var(--c-gold); }
+.text-primary { color: var(--c-primary); }
+.text-success { color: var(--c-success); }
+.bg-yellow-lt { background-color: #fdfaf0; }
+.bg-maroon { background-color: var(--c-primary); }
+
+/* ---------- Global Typography & Layout ---------- */
+.section-heading {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--c-dark);
+    letter-spacing: -0.5px;
+    margin-bottom: clamp(1.875rem, 5vw, 3.125rem);
+}
+
+/* ============================================================
+   CALCULATOR HERO SECTION
+   ============================================================ */
+
+.hero-calc {
+    position: relative;
+    min-height: calc(100vh - 4.5rem);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 6rem 0;
+}
+
+/* Subtle grid pattern background with radial glow */
+.hero-calc::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpattern id='grid' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 30 0 L 0 0 0 30' fill='none' stroke='rgba(180%2C140%2C60%2C0.1)' stroke-width='0.5'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23grid)'/%3E%3C/svg%3E"),
+        radial-gradient(circle at 80% 50%, rgba(210, 175, 80, 0.2) 0%, rgba(210, 175, 80, 0.05) 40%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-calc__container {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Left Content Area --- */
+.hero-calc__content {
+    padding-right: clamp(1rem, 5vw, 4rem);
+}
+
+.hero-calc__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.02);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--c-muted);
+    margin-bottom: 2rem;
+}
+
+.hero-calc__title {
+    font-size: clamp(2.5rem, 4vw + 1rem, 4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: #111827;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero-calc__desc {
+    font-size: clamp(1rem, 1.2vw + 0.5rem, 1.125rem);
+    line-height: 1.6;
+    color: var(--c-muted);
+    margin-bottom: 2.5rem;
+    max-width: 90%;
+}
+
+/* Actions (Buttons) */
+.hero-calc__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.hero-calc__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 0.3s var(--ease);
+    border: none;
+    cursor: pointer;
+}
+
+.hero-calc__btn i {
+    font-size: 0.875rem;
+}
+
+.hero-calc__btn--primary {
+    background-color: var(--c-primary);
+    color: #fff;
+    box-shadow: 0 0.25rem 0.75rem rgba(117, 26, 51, 0.2);
+}
+.hero-calc__btn--primary:hover {
+    background-color: var(--c-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(117, 26, 51, 0.3);
+}
+
+.hero-calc__btn--outline {
+    background-color: #fff;
+    color: var(--c-text);
+    border: 1px solid var(--c-border);
+}
+.hero-calc__btn--outline:hover {
+    background-color: var(--c-bg-alt);
+    border-color: #ccc;
+    transform: translateY(-2px);
+}
+
+/* Checkmarks */
+.hero-calc__checks {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.hero-calc__checks li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--c-muted);
+    font-weight: 500;
+}
+
+.hero-calc__checks li i {
+    color: var(--c-success);
+    font-size: 1rem;
+}
+
+
+/* --- Right Visual Area --- */
+.hero-calc__visual {
+    position: relative;
+    padding: 2rem;
+}
+
+.calc-preview-card {
+    position: relative;
+    background: #fff;
+    border-radius: var(--radius-card);
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    z-index: 2;
+}
+
+/* Header */
+.calc-preview-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.calc-preview-card__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--c-dark);
+}
+
+.calc-preview-card__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--c-success);
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-success);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Input Grid */
+.calc-preview-card__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.calc-preview-card__input-box {
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    transition: border-color 0.3s var(--ease);
+}
+.calc-preview-card__input-box:hover {
+    border-color: var(--c-gold);
+}
+
+.calc-preview-card__input-box label {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--c-muted-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.calc-preview-card__val {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--c-dark);
+}
+
+/* Chart Area */
+.calc-preview-card__chart-area {
+    position: relative;
+    background: #f9f9fa; /* Very subtle grey/off-white */
+    border-radius: 1rem;
+    padding: 2rem 1.5rem 1.5rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+.calc-preview-card__chart-lbl {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--c-muted-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.calc-preview-card__chart-val {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.calc-preview-card__chart-val strong {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: var(--c-dark);
+    letter-spacing: -1px;
+}
+
+.calc-preview-card__chart-val span {
+    font-size: 0.875rem;
+    color: var(--c-muted);
+    font-weight: 500;
+}
+
+/* SVG Wave */
+.calc-preview-card__wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    z-index: 1;
+}
+
+.calc-preview-card__wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.wave-path {
+    fill: url(#wave-grad); /* We will define a CSS gradient fill below */
+}
+.wave-line {
+    stroke: var(--c-gold);
+    stroke-width: 2px;
+}
+
+/* To fake the SVG gradient purely in CSS without cluttering HTML */
+.calc-preview-card__wave svg {
+    background: linear-gradient(to top, rgba(201, 168, 76, 0.15), rgba(201, 168, 76, 0));
+    clip-path: polygon(0 100%, 100% 100%, 100% 60%, 50% 0%, 30% 100%, 0% 53%); 
+    /* The clip-path creates the wave shape! */
+    clip-path: path("M0,80 C150,150 250,0 500,60 L500,150 L0,150 Z");
+}
+.calc-preview-card__wave path.wave-path {
+    fill: rgba(201, 168, 76, 0.1);
+}
+
+/* Breakdown Pills */
+.calc-preview-card__breakdown {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.calc-pill {
+    flex: 1;
+    min-width: 80px;
+    border: 1px solid var(--c-border);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #fff;
+}
+
+.calc-pill__head {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: var(--c-muted);
+    margin-bottom: 0.25rem;
+}
+
+.calc-pill__val {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--c-dark);
+}
+
+.dot-dark { width: 6px; height: 6px; border-radius: 50%; background: var(--c-dark); }
+.dot-green { width: 6px; height: 6px; border-radius: 50%; background: var(--c-success); }
+.dot-yellow { width: 6px; height: 6px; border-radius: 50%; background: var(--c-gold); }
+
+
+/* Floating Badges (Overlapping) */
+.calc-float-badge {
+    position: absolute;
+    background: #fff;
+    border-radius: var(--radius-card);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    z-index: 10;
+    animation: floatAnim 6s ease-in-out infinite;
+}
+
+.calc-float-badge--top-left {
+    top: -1.5rem;
+    left: -2rem;
+}
+
+.calc-float-badge--bottom-right {
+    bottom: -1.5rem;
+    right: -2rem;
+    animation-delay: 2s;
+}
+
+.calc-float-badge__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calc-float-badge__icon i {
+    font-size: 1.125rem;
+}
+
+.calc-float-badge__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.calc-float-badge__text span {
+    font-size: 0.5625rem;
+    font-weight: 700;
+    color: var(--c-muted-light);
+    letter-spacing: 0.5px;
+}
+
+.calc-float-badge__text strong {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--c-dark);
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Animations */
+.reveal-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal-fade {
+    opacity: 0;
+    transition: opacity 1s var(--ease);
+}
+
+.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+    .hero-calc__content {
+        padding-right: 0;
+        margin-bottom: 4rem;
+        text-align: center;
+    }
+    
+    .hero-calc__checks, .hero-calc__actions {
+        justify-content: center;
+    }
+    
+    .calc-float-badge--top-left {
+        top: -1.5rem;
+        left: 1rem;
+    }
+
+    .calc-float-badge--bottom-right {
+        bottom: -1.5rem;
+        right: 1rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .calc-preview-card__grid {
+        grid-template-columns: 1fr;
+    }
+    .calc-preview-card__breakdown {
+        flex-direction: column;
+    }
+}
