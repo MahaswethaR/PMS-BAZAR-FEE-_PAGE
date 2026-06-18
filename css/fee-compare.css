@@ -225,8 +225,8 @@ body {
 .laptop-wrap {
     position: relative;
     width: 100%;
-    max-width: 50rem;
-    margin: 0 auto;
+    max-width: 55rem;
+    margin: 0 0 0 -10%;
     top: 2.5rem;
 }
 
@@ -734,7 +734,7 @@ body {
     font-size: clamp(0.75rem, 1vw + 0.469rem, 0.9375rem);
     color: var(--c-muted);
     line-height: 1.7;
-    max-width: 50rem;
+    max-width: 55rem;
     margin: 0;
 }
 
@@ -1861,7 +1861,7 @@ body {
     font-weight: 700;
     line-height: 1.15;
     margin-bottom: clamp(1.4rem, 1vw + 1rem, 2rem);
-    max-width: 50rem;
+    max-width: 55rem;
 }
 
 .text-gold {
@@ -2071,7 +2071,7 @@ body {
 /* Wrapping the title and FAQ list to keep it perfectly centered and sized */
 .faq-wrapper {
     max-width: 65rem;
-    margin: 0 auto;
+    margin: 0 0 0 -10%;
 }
 
 .custom-faq {
@@ -3776,4 +3776,156 @@ body {
     justify-content: center;
     color: #fff;
     font-size: clamp(1.2rem, 1.5vw + 0.8rem, 1.8rem);
+}
+
+
+/* ============================================================
+   FEE STRUCTURE SECTION
+   ============================================================ */
+.fee-structure {
+    background-color: var(--c-bg-off);
+    position: relative;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.fee-structure__heading {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.fee-card {
+    background: var(--c-white);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 1.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.02);
+}
+
+.fee-card--highlight {
+    background: linear-gradient(180deg, #ffffff 0%, #fbf9f5 100%);
+    box-shadow: 0 1.5rem 3rem rgba(117, 26, 51, 0.08), 0 0.5rem 1rem rgba(0, 0, 0, 0.02);
+    border-color: rgba(117, 26, 51, 0.1);
+    transform: scale(1.02);
+}
+
+.fee-card:hover {
+    transform: translateY(-0.25rem);
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.05);
+}
+
+.fee-card--highlight:hover {
+    transform: scale(1.02) translateY(-0.25rem);
+}
+
+.fee-card__icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--c-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.fee-card__title {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 600;
+    color: var(--c-text);
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.5px;
+}
+
+.fee-card__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    flex-grow: 1;
+}
+
+.fee-card__list li {
+    font-size: clamp(0.8125rem, 1vw + 0.375rem, 0.9375rem);
+    color: var(--c-muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    line-height: 1.5;
+}
+
+.fee-card__list-icon {
+    color: var(--c-gold);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+}
+
+.fee-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 1.5rem;
+}
+
+.fee-card__link {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--c-primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    transition: opacity 0.2s ease;
+    text-transform: uppercase;
+}
+
+.fee-card__link:hover {
+    opacity: 0.8;
+}
+
+.fee-card__link-icon-circle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c-primary);
+    transition: all 0.3s ease;
+}
+
+.fee-card--highlight .fee-card__link-icon-circle {
+    background-color: var(--c-gold);
+    border-color: transparent;
+    color: var(--c-white);
+}
+
+.fee-card__link:hover .fee-card__link-icon-circle {
+    background-color: var(--c-primary);
+    color: var(--c-white);
+    border-color: transparent;
+}
+.fee-card--highlight .fee-card__link:hover .fee-card__link-icon-circle {
+    background-color: var(--c-primary);
+}
+
+.fee-structure__note {
+    line-height: 1.7;
+}
+
+@media (max-width: 991px) {
+    .fee-card--highlight {
+        transform: scale(1);
+    }
+    .fee-card--highlight:hover {
+        transform: translateY(-0.25rem);
+    }
 }
