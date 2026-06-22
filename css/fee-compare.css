@@ -3,7 +3,12 @@
    BEM Methodology | Bootstrap 5 | CSS3 | HTML5
    ============================================================ */
 
-/* ---------- Design Tokens ---------- */
+/*---------- Design Tokens ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+
 :root {
     --c-primary: #751a33;
     --c-primary-hover: #a6253d;
@@ -50,6 +55,7 @@ body {
 
 /* ---------- Global Typography ---------- */
 .section-heading {
+    font-family: "Manrope",sans-serif;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     font-weight: 600;
     line-height: 1.25;
@@ -123,6 +129,7 @@ body {
 
 /* Heading */
 .hero-compare__heading {
+    font-family: "Manrope",sans-serif;
     font-size: clamp(2rem, 4.5vw, 3rem);
     font-weight: 600;
     line-height: 1.15;
@@ -137,6 +144,7 @@ body {
 
 /* Paragraph */
 .hero-compare__desc {
+    font-family: "Inter",sans-serif;
     font-size: clamp(0.8rem, 1vw + 0.5rem, 1rem);
     line-height: 1.7;
     color: var(--c-muted);
@@ -146,6 +154,7 @@ body {
 
 /* CTA Buttons */
 .hero-compare__actions {
+    font-family: "Inter",sans-serif;
     display: flex;
     flex-wrap: wrap;
     gap: clamp(0.612rem, 1.5vw + 0.438rem, 0.875rem);
@@ -247,7 +256,7 @@ body {
 
 @media (max-width: 991px) {
     .hero-compare__left {
-        padding: 3.75rem 0 2.5rem;
+        padding: 1rem 0 2.5rem;
     }
 
     .hero-compare__stage {
@@ -302,7 +311,7 @@ body {
     .hero-compare__stage {
         height: auto;
         min-height: 23.75rem;
-        padding-bottom: 3rem;
+        /* padding-bottom: 3rem; */
     }
 
     .laptop-wrap {
@@ -404,8 +413,8 @@ body {
 @media (max-width: 991px) {
     .hero-compare {
         min-height: auto;
-        padding-top: 6.25rem;
-        padding-bottom: 3.75rem;
+        /* padding-top: 6.25rem;
+        padding-bottom: 3.75rem; */
         text-align: center;
     }
 
@@ -445,7 +454,7 @@ body {
 
 @media (max-width: 767px) {
     .hero-compare {
-        padding-top: 5rem;
+        /* padding-top: 5rem; */
     }
 
     .laptop-wrap {
@@ -539,13 +548,24 @@ body {
 }
 
 .fee-calculator__badge {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: 8px 18px;
     border: 1px solid #e4e4e4;
     border-radius: 30px;
-    font-size: 13px;
     background: #fff;
     color: #666;
+    font-size: 13px;
+}
+
+.fee-calculator__badge::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00C853;
+    margin-right: 8px;
+    flex-shrink: 0;
 }
 
 .fee-calculator__title {
@@ -553,8 +573,15 @@ body {
     font-weight: 600;
     color: #1c1f2d;
     line-height: 58px;
-    font-family: Manrope;
+    font-family: "Manrope",sans-serif;
 }
+@media (max-width: 768px){
+    .fee-calculator__title{
+        font-size: 30px;
+        line-height: 40px;
+    }
+}
+
 
 .fee-calculator__title span {
     color: #7c1830;
@@ -573,6 +600,7 @@ body {
     line-height: 28px;
     font-size: 18px;
 }
+
 
 /* =====================
    Calculator Card
@@ -603,6 +631,7 @@ body {
 }
 
 .calculator-card__title {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 24px;
     line-height: 34px;
     font-weight: 700;
@@ -610,9 +639,13 @@ body {
     font-weight: 700;
     font-style: Bold;
     text-transform: uppercase;
-
 }
-
+@media (min-width: 320px) and (max-width: 375px){
+    .calculator-card__title{
+        font-size: 16px;
+        line-height: 26px;
+    }
+}
 .calculator-card__preview {
     background: #7c1830;
     color: white;
@@ -626,6 +659,7 @@ body {
 }
 
 .calculator-card__label {
+    font-family: "Plus Jakarta Sans", sans-serif;;
     display: flex;
     justify-content: space-between;
     font-weight: 600;
@@ -658,6 +692,7 @@ body {
 ===================== */
 
 .result-card {
+    font-family: "Manrope",sans-serif;
     background: linear-gradient(135deg,
             #52000f,
             #8b001a,
@@ -745,17 +780,8 @@ body {
 }
 
 /* Responsive */
-
-@media (max-width: 991px) {
-    .fee-calculator__title {
-        font-size: 38px;
-    }
-}
-
 @media (max-width: 576px) {
-    .fee-calculator__title {
-        font-size: 30px;
-    }
+   
 
     .result-card__amount {
         font-size: 40px;
@@ -820,7 +846,7 @@ body {
     font-weight: 600;
     line-height: 54px;
     color: #161b27;
-    font-family: Manrope;
+    font-family: "Manrope",sans-serif;
 }
 
 .impact__title span {
@@ -884,7 +910,9 @@ body {
 /* Amount */
 
 .impact-card__amount {
-    font-size: 72px;
+    font-family: "Manrope",sans-serif;
+    font-size: 80px;
+    line-height: 90px;
     font-weight: 700;
     color: #7b1830;
     margin-bottom: 10px;
@@ -893,10 +921,27 @@ body {
 /* Title */
 
 .impact-card__title {
-    font-size: 48px;
+    font-family: "Manrope",sans-serif;
+    font-size: 40px;
+    line-height: 50px;
     font-weight: 400;
     color: #161b27;
     margin-bottom: 40px;
+}
+@media (min-width: 320px) and (max-width: 375px){
+    .impact-card__title{
+        margin-bottom: 5px;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .impact-card__title{
+        margin-bottom: 5px;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .impact-card__title{
+        margin-bottom: 5px;
+    }
 }
 
 /* ====================
@@ -912,13 +957,33 @@ body {
     border: 1px solid #6A203742;
     border-radius: 20px;
 }
+@media (min-width: 320px) and (max-width: 375px){
+    .impact-card__quote{
+        padding: 15px;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .impact-card__quote{
+        padding: 15px 25px;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .impact-card__quote{
+        padding: 15px 32px;
+    }
+}
+/* @media (min-width: 320px) and (max-width: 375px){
+    .impact-card__quote{
+        padding: 15px;
+    }
+} */
 
 .impact-card__quote p {
     margin: 0;
     font-size: 22px;
     color:  #111827;
     line-height: 1.6;
-    font-family: Manrope;
+    font-family: "Manrope",sans-serif;
     font-weight: 600;
     font-style: SemiBold;
     letter-spacing: -0.55px;
@@ -953,10 +1018,11 @@ body {
 
     .impact__title {
         font-size: 42px;
+        line-height: 52px;
     }
 
     .impact-card {
-        padding: 80px 35px 40px;
+        padding: 40px 35px 40px;
     }
 
     .impact-card__amount {
@@ -980,10 +1046,11 @@ body {
 
     .impact__title {
         font-size: 30px;
+        line-height: 40px;
     }
 
     .impact-card {
-        padding: 70px 20px 30px;
+        padding: 30px 20px 30px;
     }
 
     .impact-card__amount {
@@ -993,11 +1060,6 @@ body {
     .impact-card__title {
         font-size: 26px;
     }
-
-    .impact-card__quote {
-        padding: 25px;
-    }
-
     .impact-card__quote p {
         font-size: 16px;
     }
@@ -1013,11 +1075,21 @@ body {
     max-width: 1050px;
     margin: 0 auto;
 }
+@media (max-width: 768px){
+    .wealth-gap{
+        padding: 2rem 1rem;
+    }
+}
 
 /* Elements & Modifiers */
 .wealth-gap__header {
     text-align: center;
     margin-bottom: 3rem;
+}
+@media (max-width: 768px){
+    .wealth-gap__header{
+        margin-bottom: 0px;
+    }
 }
 
 .wealth-gap__badge {
@@ -1044,7 +1116,9 @@ body {
 }
 
 .wealth-gap__title {
-    font-size: 2.5rem;
+    font-family: "Manrope",sans-serif;
+    font-size: 44px;
+    line-height: 46px;
     font-weight: 700;
     color: #1c1e29;
     margin-bottom: 0.5rem;
@@ -1066,6 +1140,11 @@ body {
     text-align: center;
     height: 100%;
 }
+@media (max-width: 768px){
+    .wealth-gap__card{
+        padding: 1rem 1rem;
+    }
+}
 
 .wealth-gap__card--gold {
     background: #D9A12E0F;
@@ -1086,6 +1165,7 @@ body {
 }
 
 .wealth-gap__rate {
+    font-family: "Manrope",sans-serif;
     font-size: 2rem;
     font-weight: 700;
     margin-bottom: 0.2rem;
@@ -1462,7 +1542,7 @@ body {
 
 /* --- Block: Impact Section --- */
 .impact-section {
-    padding: 80px 20px;
+    padding: 50px 20px;
     background-color: #fcfbfb;
 }
 
@@ -1488,7 +1568,7 @@ body {
 }
 
 .impact-section__title {
-  font-family: Manrope;
+  font-family: "Manrope",sans-serif;
     font-size: 44px;
     font-weight: 600;
     color: #111827;
@@ -1534,6 +1614,7 @@ body {
 }
 
 .impact-section__subtitle {
+    font-family: "Manrope",sans-serif;
     font-size: 1.5rem;
     font-weight: 600;
     color: #2c3a4b;
@@ -1579,6 +1660,7 @@ body {
 }
 
 .impact-card__value {
+    font-family: "Manrope",sans-serif;
     font-size: 3.8rem;
     font-weight: 700;
 
@@ -1651,18 +1733,62 @@ body {
 }
 
 .stat-box__value {
+    font-family: "Manrope",sans-serif;
     font-size: 1.15rem;
     font-weight: 700;
     color: #0b1325;
 }
 
 /* sec-7 */
+#fadein{
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+g{
+    transform-box: fill-box;
+    transform-origin: center;
+
+    /* Page Load Zoom In */
+    animation: zoomIn 0.8s ease forwards;
+
+    /* Smooth Hover */
+    transition: transform 0.35s ease;
+}
+
+/* Zoom In on page load */
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Hover Scale */
+.g:hover {
+    transform: scale(1.08);
+}
+
+
 .bigger-picture .bigger-picture__illustration-wrapper svg{
     width: 100%;
 }
 /* --- Block: Bigger Picture Section --- */
 .bigger-picture {
-    padding: 100px 0;
+    padding: 10px 0;
     background-color: #fcfbfc;
     border-bottom: 1px solid #e0e0e0;
 }
@@ -1692,6 +1818,7 @@ body {
 
 /* Main Title Typography */
 .bigger-picture__title {
+    font-family: "Manrope",sans-serif;
     font-size: 2.2rem;
     font-weight: 400;
     /* Standard text is slightly lighter */
@@ -1708,6 +1835,7 @@ body {
 
 /* Subtitle Typography */
 .bigger-picture__subtitle {
+    font-family: "Manrope",sans-serif;
     font-size: 2rem;
     font-weight: 500;
     color: #1a1e26;
@@ -1800,6 +1928,11 @@ body {
     /* Brand Maroon */
     letter-spacing: 0.5px;
 }
+@media (max-width: 768px){
+    .fit-in-section__badge-wrapper{
+        text-align: center;
+    }
+}
 
 .fit-in-section__badge-dot {
     width: 6px;
@@ -1810,11 +1943,17 @@ body {
 
 /* Typography */
 .fit-in-section__title {
+    font-family: "Manrope",sans-serif;
     font-size: 3rem;
     font-weight: 500;
     color: #131722;
     line-height: 1.1;
     letter-spacing: -1px;
+}
+@media (max-width: 768px){
+    .fit-in-section__title{
+        text-align: center;
+    }
 }
 
 .fit-in-section__highlight {
@@ -1826,6 +1965,11 @@ body {
     color: #6a7280;
     line-height: 1.6;
     max-width: 90%;
+}
+@media (max-width: 768px){
+    .fit-in-section__description{
+        text-align: center;
+    }
 }
 
 /* --- Card: Strategies --- */
@@ -1866,6 +2010,7 @@ body {
 
 /* Strategy Rows */
 .strategy-row {
+    font-family: "Manrope",sans-serif;
     padding: 18px 20px;
     border: 1px solid #f0f0f0;
     border-radius: 16px;
@@ -2210,7 +2355,7 @@ body {
 
 /* --- Section: Benefit Target --- */
 .benefit-target {
-    padding: 100px 0;
+    padding: 50px 0;
     background-image: radial-gradient(#ececec 1px, transparent 1px);
     background-size: 24px 24px;
     /* Optional fade-out for the dot pattern to keep it clean */
@@ -2240,6 +2385,7 @@ body {
 }
 
 .benefit-target__title {
+    font-family: "Manrope",sans-serif;
     font-size: 2.5rem;
     font-weight: 500;
     color: #121620;
@@ -2268,6 +2414,21 @@ body {
     position: relative;
     overflow: hidden;
     transition: all 0.3s ease;
+}
+@media (min-width: 320px) and (max-width: 375px){
+    .target-card{
+        text-align: center;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .target-card{
+        text-align: center;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .target-card{
+        text-align: center;
+    }
 }
 
 /* Active State Styles */
@@ -2309,9 +2470,25 @@ body {
     padding: 6px 14px;
     background-color: #ffffff;
 }
+@media (min-width: 320px) and (max-width: 375px){
+    .target-card__badge{
+        align-self: center;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .target-card__badge{
+        align-self: center;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .target-card__badge{
+        align-self: center;
+}
+}
 
 .target-card__title {
-    font-size: 1.8rem;
+    font-family: "Manrope",sans-serif;
+    font-size: 33px;
     font-weight: 500;
     color: #121620;
     line-height: 1.2;
@@ -2319,12 +2496,13 @@ body {
 }
 
 .target-card__title--active {
+    font-family: "Manrope",sans-serif;
     color: #801a24;
     /* Maroon text for active card */
 }
 
 .target-card__desc {
-    font-size: 0.95rem;
+    font-size: 14px;
     color: #707a8a;
     line-height: 1.6;
 }
@@ -2357,10 +2535,37 @@ body {
 
 /* --- Footer Description --- */
 .benefit-target__footer-text {
-    font-size: 1rem;
+    font-size: 18px;
     color: #707a8a;
-    line-height: 1.6;
+    line-height: 28px;
     margin: 0;
+}
+
+.benefit-target__btn {
+    margin-top: 35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 28px;
+    background: #fff;
+    border: 1px solid #ECE7E1;
+    border-radius: 50px;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.benefit-target__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    color: #111827;
+}
+
+.benefit-target__btn-icon {
+    font-size: 18px;
+    line-height: 1;
 }
 
 /* --- Responsive Adjustments --- */
@@ -2407,6 +2612,7 @@ body {
 
 /* --- Banner Card --- */
 .cta-banner {
+    height: 432px;
     background: radial-gradient(circle at center, #7a1520 0%, #460c13 100%);
     border-radius: 24px;
     padding: 80px 40px;
@@ -2414,6 +2620,36 @@ body {
     overflow: hidden;
     color: #ffffff;
     box-shadow: 0 30px 60px -15px rgba(70, 12, 19, 0.4);
+}
+@media (min-width: 320px) and (max-width: 375px){
+    .cta-banner{
+        height:auto;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .cta-banner{
+        height:auto;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .cta-banner{
+        height:auto;
+    }
+}
+@media (min-width: 768px) and (max-width: 1024px){
+    .cta-banner{
+        height:auto;
+    }
+}
+@media (min-width: 1024px) and (max-width: 1440px){
+    .cta-banner{
+        height:auto;
+    }
+}
+@media (min-width: 1440px) and (max-width: 2560px){
+    .cta-banner{
+        height:auto;
+    }
 }
 
 /* Subtle dot pattern overlay */
@@ -2431,14 +2667,21 @@ body {
 
 /* Typography */
 .cta-banner__title {
-    font-size: 3.5rem;
+    font-family: "Manrope",sans-serif;
+    font-size: 68px;
     font-weight: 500;
-    line-height: 1.2;
+    line-height: 69px;
     letter-spacing: -1px;
 }
-
+@media (max-width: 768px){
+    .cta-banner__title{
+        font-size: 30px;
+        line-height: 40px;
+    }
+}
 /* Gold Gradient Text */
 .cta-banner__highlight {
+    display: block;
     background: linear-gradient(
         135.34deg,
         #8C421D 15.43%,
@@ -2453,7 +2696,6 @@ body {
     color: transparent;
     font-weight: 500;
 }
-
 .cta-banner__subtext {
     font-size: 1.15rem;
     color: #e5b9bc;
@@ -2461,7 +2703,6 @@ body {
     line-height: 1.6;
     font-weight: 400;
 }
-
 /* --- Action Area (Button & Disclaimer) --- */
 .cta-banner__btn {
     display: inline-flex;
@@ -2469,7 +2710,6 @@ body {
     justify-content: center;
     background: linear-gradient(149.72deg, #FBE67B 8.68%, #FCFBE7 33.05%, #F7D14E 60.23%, #D4A041 86.91%);
     color: #4D1327;
-    /* Very dark maroon/black for contrast */
     font-weight: 600;
     font-size: 1rem;
     padding: 16px 32px;
@@ -2478,27 +2718,20 @@ body {
     box-shadow: 0 10px 25px -5px rgba(241, 194, 90, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-
 .cta-banner__btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 15px 30px -5px rgba(241, 194, 90, 0.5);
     color: #1a0306;
 }
-
 .cta-banner__disclaimer {
     font-size: 0.85rem;
     color: #d1a3a7;
     font-weight: 500;
 }
-
 /* --- Responsive Adjustments --- */
 @media (max-width: 991px) {
     .cta-banner {
         padding: 60px 30px;
-    }
-
-    .cta-banner__title {
-        font-size: 2.8rem;
     }
 }
 
@@ -2510,10 +2743,6 @@ body {
     .cta-banner {
         padding: 50px 20px;
         border-radius: 20px;
-    }
-
-    .cta-banner__title {
-        font-size: 2.2rem;
     }
 
     .cta-banner__subtext {
@@ -5868,33 +6097,63 @@ body {
 }
 
 .fee-card {
-    background: var(--c-white);
+    position: relative;
+    overflow: hidden;
+    background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.05);
     border-radius: 1.5rem;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     height: 100%;
     display: flex;
     flex-direction: column;
-    text-align: left;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
     box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.02);
+    transition: all 0.4s ease;
+    z-index: 1;
 }
 
-.fee-card--highlight {
+.fee-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+
+    /* Screenshot maari gradient */
+    background: linear-gradient(
+        16deg,
+        #ffffff 0%,
+        #f8f7f4 55%,
+        #f3f0ea 100%
+    );
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+.fee-card:hover::before {
+    opacity: 1;
+}
+
+.fee-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* .fee-card--highlight {
     background: linear-gradient(180deg, #ffffff 0%, #fbf9f5 100%);
     box-shadow: 0 1.5rem 3rem rgba(117, 26, 51, 0.08), 0 0.5rem 1rem rgba(0, 0, 0, 0.02);
     border-color: rgba(117, 26, 51, 0.1);
     transform: scale(1.02);
-}
+} */
 
 .fee-card:hover {
     transform: translateY(-0.25rem);
     box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.05);
 }
 
-.fee-card--highlight:hover {
+/* .fee-card--highlight:hover {
     transform: scale(1.02) translateY(-0.25rem);
-}
+} */
 
 .fee-card__icon {
     width: 3rem;
@@ -5908,6 +6167,7 @@ body {
 }
 
 .fee-card__title {
+    font-family: "Manrope",sans-serif;
     font-size: clamp(1.25rem, 2vw, 1.75rem);
     font-weight: 600;
     color: var(--c-text);
@@ -5920,6 +6180,21 @@ body {
     padding: 0;
     margin: 0 0 2rem 0;
     flex-grow: 1;
+}
+@media (min-width: 320px) and (max-width: 375px){
+    .fee-card__list{
+        margin: 0;
+    }
+}
+@media (min-width: 375px) and (max-width: 425px){
+    .fee-card__list{
+        margin: 0;
+    }
+}
+@media (min-width: 425px) and (max-width: 768px){
+    .fee-card__list{
+        margin: 0;
+    }
 }
 
 .fee-card__list li {
@@ -5973,20 +6248,24 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--c-primary);
     transition: all 0.3s ease;
 }
+.fee-card:hover .fee-card__link-icon-circle {
+    background: #D9A12E;
+    color: #fff;
+    border-color: #D9A12E;
+}
 
-.fee-card--highlight .fee-card__link-icon-circle {
+/* .fee-card--highlight .fee-card__link-icon-circle {
     background-color: var(--c-gold);
     border-color: transparent;
     color: var(--c-white);
-}
+} */
 
-.fee-card__link:hover .fee-card__link-icon-circle {
-    background-color: var(--c-primary);
-    color: var(--c-white);
-    border-color: transparent;
+.fee-card:hover .fee-card__link-icon-circle {
+    background: #D9A12E;
+    color: #fff;
+    border-color: #D9A12E;
 }
 
 .fee-card--highlight .fee-card__link:hover .fee-card__link-icon-circle {
